@@ -1,0 +1,33 @@
+# project-spec.yaml — starter template
+
+# The single source of truth for a generative-video project. Every generation prompt
+# references these IDs; never describe a character or environment from memory.
+
+project:
+  id: "001-my-project"
+  title: "My short film"
+  format: "vertical 9:16, ~20-30s, 24fps"
+  model: "text-to-video | image-to-video | reference-to-video (pick per shot)"
+
+characters:
+  character_001:
+    name: ""
+    role: ""
+    # A: text-maintainable traits (repeat verbatim in every prompt)
+    appearance: ""          # build, skin tone, hair style/color, wardrobe colors
+    # B: traits needing a visual reference (expect drift on text-only)
+    face: ""                # facial structure, exact features
+    # C: low-drift anchors that survive when the face drifts
+    anchors: ""             # tied-back hair, silhouette, wardrobe contrast
+
+environments:
+  environment_001:
+    description: ""         # space, materials, palette, key fixtures
+    light_direction: ""     # fixed key light side (screen-left, etc.) across all shots
+    time_of_day: ""
+
+continuity:
+  # What must never change across shots; encode every screen-direction / wardrobe /
+  # lighting decision here so a silent change is caught.
+  locked: []
+  dependencies: []
